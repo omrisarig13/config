@@ -8,3 +8,5 @@ compile_commands/
 .gerrit.nvim
 commit_msg.txt
 nul
+prompt.md
+.cache/

@@ -4,6 +4,9 @@ echo "Warning: This was not tested yet"
 
 CURRENT_PATH=`pwd`
 
+echo "Installing must have utilities"
+sudo apt install git vim tmux cowsay fortune-mod fortunes cmake
+
 echo "Creating symbolic links to config files."
 echo "Old config files are backed up."
 [[ -f ~/.tmux.conf ]] && mv ~/.tmux.conf ~/.tmux.conf_back

@@ -181,6 +181,32 @@ eval $(ssh-agent -s) >/dev/null
 ssh-add $HOME/.ssh/id_rsa >/dev/null 2>/dev/null
 ssh-add $HOME/.ssh/id_ed25519 >/dev/null 2>/dev/null
 
-eval $(oh-my-posh init bash --config ~/.config/personal/oh-my-posh.json)
+_posh_use_config() {
+    local init
+    init=$(oh-my-posh init bash --config "$1") || return
+    eval "$init"
+    set_poshcontext() {
+        _posh_git_context
+    }
+}
+
+prompt_regular() {
+    _posh_use_config "$HOME/.config/personal/oh-my-posh.json"
+}
+
+prompt_large() {
+    _posh_use_config "$HOME/.config/personal/oh-my-posh-large.json"
+}
+
+_posh_git_context() {
+    export POSH_GIT_AHEAD= POSH_GIT_BEHIND=
+    [[ "$POSH_CONFIG" == "$HOME/.config/personal/oh-my-posh-large.json" ]] || return 0
+
+    local counts
+    counts=$(git rev-list --left-right --count 'HEAD...@{upstream}' 2>/dev/null) || return 0
+    read -r POSH_GIT_AHEAD POSH_GIT_BEHIND <<< "$counts"
+}
+
+prompt_regular
 
 # vim: ft=bash

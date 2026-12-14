@@ -4,16 +4,16 @@
 [alias]
 	fetch-all = fetch --all --prune
 	s = status
+	st = status
 	branches = branch -l
 	all-branches = branch -a
 	safe-pull = merge --ff-only
-	full-log = log --all --graph
-	full-short-log = log --all --graph --oneline
 	fl = log --all --graph --oneline
 	l = log --oneline --format='%C(yellow)%h%C(reset) %C(blue)%cd%C(reset) %C(green)%an%C(reset): %C(white)%s%C(reset)%C(auto)%d%C(reset)' --graph --all
-	clog = log --oneline --format='%C(yellow)%h%C(reset) %C(blue)%cd%C(reset) %C(green)%an%C(reset): %C(white)%s%C(reset)%C(auto)%d%C(reset)' --graph
+	lc = log --oneline --format='%C(yellow)%h%C(reset) %C(blue)%cd%C(reset) %C(green)%an%C(reset): %C(white)%s%C(reset)%C(auto)%d%C(reset)' --graph
+	lo = log --oneline --format='%C(yellow)%h%C(reset) %C(blue)%cd%C(reset) %C(green)%an%C(reset): %C(white)%s%C(reset)%C(auto)%d%C(reset)' --graph @{upstream}..
+	lm = log @{upstream}..
 	short-log = log --graph --oneline
-	cdiff = diff --cached
 	amend = commit --amend --no-edit
 	push-amended = push --force-with-lease
 	submodule-diff = '!'"git diff && git submodule foreach 'git diff'"
@@ -21,20 +21,15 @@
 	cdiff = "!f() { git range-diff ${1}~1..${1} ${2}~1..${2}; }; f"
 	my-branches = "!git branch && git branch -r | grep omsi"
 	remove-gerrit-branches = "!git branch | grep '^[[:space:]]*change-' | xargs -r git branch -D"
-	pmaster = "push origin HEAD:refs/for/master"
-	pgen9 = "push origin HEAD:refs/for/gen_9.0"
 	name = rev-parse --short
 	my-name = rev-parse --short HEAD
 	conflict-history = !$(git rev-parse --show-toplevel)/tools/scripts/git_merges/git-conflict-history
-	qm-cleanup = !$(git rev-parse --show-toplevel)/tools/scripts/git_merges/git-qm-cleanup
-	qm-create-final-merge-branch = !$(git rev-parse --show-toplevel)/tools/scripts/git_merges/git-qm-create-final-merge-branch
-	qm-create-merge-commit = !$(git rev-parse --show-toplevel)/tools/scripts/git_merges/git-qm-create-merge-commit
-	qm-daily = !$(git rev-parse --show-toplevel)/tools/scripts/git_merges/git-qm-daily
-	qm-start = !$(git rev-parse --show-toplevel)/tools/scripts/git_merges/git-qm-start
 	cherry-diff = "!f() { git range-diff \"$1^..$1\" \"$2^..$2\"; }; f"
 	generate-gerrit-id = "!f() { if git rev-parse --verify HEAD >/dev/null 2>&1; then refhash=$(git rev-parse HEAD); else refhash=$(git hash-object -t tree /dev/null); fi; random=$({ git var GIT_COMMITTER_IDENT; echo \"$refhash\"; } | git hash-object --stdin); echo \"Change-Id: I$random\"; }; f"
 	my-commit = "!f() { git commit -m \"$(cat commit_msg.txt | git stripspace --strip-comments)\" ; }; f"
 	submit = "!f() { git fetch && git rebase --autostash \"origin/$1\" && git push origin \"HEAD:refs/for/$1\"; }; f"
+	r = "rebase --autosquash"
+	ri = "rebase --autosquash --interactive"
 [merge]
 	tool = vimdiff
 	conflictStyle = zdiff3
@@ -52,6 +47,7 @@
 	recurse = False
 [push]
 	recurseSubmodules = check
+	default = current
 [init]
 	defaultBranch = main
 [core]
@@ -62,7 +58,11 @@
 [delta]
 	side-by-side = true
 [pull]
-	ff = only
+	rebase = true
+	autostash = true
+[rebase]
+	autostash = true
+	autosquash = true
 [format]
 	signature =
 [sendemail]
@@ -83,3 +83,7 @@
 [log]
 	date = format-local:%Y-%m-%d_%H:%M
 	; date = local
+[advice]
+	skippedCherryPicks = false
+[branch]
+	autoSetupMerge = inherit

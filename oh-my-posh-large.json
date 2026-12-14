@@ -1,0 +1,115 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "blocks": [
+        {
+            "alignment": "left",
+            "segments": [
+                {
+                    "leading_diamond": "",
+                    "trailing_diamond": "",
+                    "background": "#FF6B6B",
+                    "foreground": "#101010",
+                    "style": "diamond",
+                    "template": "large",
+                    "type": "text"
+                },
+                {
+                    "background": "#cc00ff",
+                    "foreground": "#ffffff",
+                    "options": {
+                        "time_format": "15:04:05"
+                    },
+                    "leading_diamond": "",
+                    "style": "diamond",
+                    "template": "{{ .CurrentDate | date .Format }} ",
+                    "type": "time"
+                },
+                {
+                    "background": "#49404f",
+                    "foreground": "#ffffff",
+                    "options": {
+                        "style": "dallas",
+                        "threshold": 0
+                    },
+                    "style": "plain",
+                    "template": " {{ .FormattedMs }}s ",
+                    "type": "executiontime"
+                },
+                {
+                    "background": "#EB9654",
+                    "foreground": "#ffffff",
+                    "template": " {{ if .SSHSession }} {{ end }}{{ .UserName }}@{{ .HostName }} ",
+                    "type": "session"
+                },
+                {
+                    "background": "lightYellow",
+                    "foreground": "#3f3f3f",
+                    "options": {
+                        "style": "full"
+                    },
+                    "style": "plain",
+                    "template": " {{ .Path }} ",
+                    "type": "path"
+                },
+                {
+                    "background": "#25AFF3",
+                    "foreground": "#ffffff",
+                    "options": {
+                        "fetch_status": false
+                    },
+                    "style": "plain",
+                    "template": " {{ .HEAD }}{{ if and .Env.POSH_GIT_AHEAD .Env.POSH_GIT_BEHIND }}{{ $ahead := atoi .Env.POSH_GIT_AHEAD }}{{ $behind := atoi .Env.POSH_GIT_BEHIND }}{{ if and (eq $ahead 0) (eq $behind 0) }} ≡{{ else }}{{ if gt $ahead 0 }} ↑{{ $ahead }}{{ end }}{{ if gt $behind 0 }} ↓{{ $behind }}{{ end }}{{ end }}{{ end }} ",
+                    "type": "git"
+                },
+                {
+                    "background": "#1BD760",
+                    "foreground": "#ffffff",
+                    "options": {
+                        "paused_icon": "",
+                        "playing_icon": "",
+                        "stopped_icon": ""
+                    },
+                    "style": "plain",
+                    "template": " {{ .Icon }}{{ if ne .Status \"stopped\" }}{{ .Artist }} - {{ .Track }}{{ end }} ",
+                    "type": "spotify"
+                },
+                {
+                    "template": " {{ .String }} ",
+                    "type": "status",
+                    "style": "diamond",
+                    "foreground": "#ffffff",
+                    "background": "#00897b",
+                    "background_templates": [
+                        "{{ if .Error }}#e91e63{{ end }}"
+                    ],
+                    "trailing_diamond": "",
+                    "options": {
+                        "always_enabled": true
+                    }
+                }
+            ],
+            "type": "prompt"
+        },
+        {
+            "type": "prompt",
+            "newline": true,
+            "alignment": "left",
+            "segments": [
+                {
+                    "foreground": "#ffffff",
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}#ff0000{{ end }}"
+                    ],
+                    "options": {
+                        "always_enabled": true
+                    },
+                    "style": "plain",
+                    "template": "❯",
+                    "type": "status"
+                }
+            ]
+        }
+    ],
+    "final_space": true,
+    "version": 4
+}
