@@ -17,7 +17,7 @@ which_key.setup({
   plugins = {
     spelling = {
       -- OMSA: This is not working properly, see: https://github.com/folke/which-key.nvim/issues/971
-      enabled = false,   -- enabling this will show WhichKey when pressing z= to select spelling suggestions
+      enabled = false, -- enabling this will show WhichKey when pressing z= to select spelling suggestions
     },
   },
   icons = {
@@ -39,6 +39,7 @@ which_key.setup({
     -- { '<leader>i',   group = 'M[I]ni' },
     -- { '<leader>if',  group = 'M[I]ni [F]ile explorer' },
     -- { '<leader>is',  group = 'M[I]ni [S]ession' },
+    { '<leader>l',   group = 'f[L]ash' },
     { '<leader>n',   group = '[N]otifications' },
     -- { '<leader>m',   group = '[M]istake' },
     -- { '<leader>n',   group = 'Flash' }, -- Not a group, but saved to keep track.

@@ -47,7 +47,7 @@ require('mini.surround').setup()
 
 -- Move lines and selected text around using alt+movement, in both visual
 -- and normal mode
--- require('mini.move').setup()
+require('mini.move').setup()
 
 -- Some cool operators
 --

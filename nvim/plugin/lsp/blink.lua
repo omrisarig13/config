@@ -48,7 +48,7 @@ blink.setup({
     --
     -- See :h blink-cmp-config-keymap for defining your own keymap
     preset = 'default',
-    ['<C-e>'] = { 'scroll_documentation_down', 'fallback' },
+    ['<C-e>'] = false,
     ['<C-j>'] = { 'scroll_documentation_up', 'fallback' },
     -- TODO: Update
     -- ['<C-space>'] = { 'fallback' }, -- c-space is used for copilot completion.
