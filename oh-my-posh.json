@@ -5,8 +5,8 @@
             "alignment": "left",
             "segments": [
                 {
-                    "background": "#cc00ff",
-                    "foreground": "#ffffff",
+                    "background": "#cba6f7",
+                    "foreground": "#1e1e2e",
                     "options": {
                         "time_format": "15:04:05"
                     },
@@ -16,8 +16,8 @@
                     "type": "time"
                 },
                 {
-                    "background": "#49404f",
-                    "foreground": "#ffffff",
+                    "background": "#45475a",
+                    "foreground": "#cdd6f4",
                     "options": {
                         "style": "dallas",
                         "threshold": 0
@@ -27,14 +27,14 @@
                     "type": "executiontime"
                 },
                 {
-                    "background": "#EB9654",
-                    "foreground": "#ffffff",
+                    "background": "#fab387",
+                    "foreground": "#1e1e2e",
                     "template": " {{ if .SSHSession }} {{ end }}{{ .UserName }}@{{ .HostName }} ",
                     "type": "session"
                 },
                 {
-                    "background": "lightYellow",
-                    "foreground": "#3f3f3f",
+                    "background": "#f9e2af",
+                    "foreground": "#1e1e2e",
                     "options": {
                         "style": "full"
                     },
@@ -43,8 +43,8 @@
                     "type": "path"
                 },
                 {
-                    "background": "#25AFF3",
-                    "foreground": "#ffffff",
+                    "background": "#89b4fa",
+                    "foreground": "#1e1e2e",
                     "options": {
                         "fetch_status": true,
                         "native_status": true,
@@ -60,8 +60,8 @@
                     "type": "git"
                 },
                 {
-                    "background": "#1BD760",
-                    "foreground": "#ffffff",
+                    "background": "#a6e3a1",
+                    "foreground": "#1e1e2e",
                     "options": {
                         "paused_icon": "",
                         "playing_icon": "",
@@ -75,10 +75,10 @@
                     "template": " {{ .String }} ",
                     "type": "status",
                     "style": "diamond",
-                    "foreground": "#ffffff",
-                    "background": "#00897b",
+                    "foreground": "#1e1e2e",
+                    "background": "#94e2d5",
                     "background_templates": [
-                        "{{ if .Error }}#e91e63{{ end }}"
+                        "{{ if .Error }}#f38ba8{{ end }}"
                     ],
                     "trailing_diamond": "",
                     "options": {

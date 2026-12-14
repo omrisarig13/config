@@ -1,5 +1,6 @@
 [include]
 	path = "~/.config/personal/.gitconfig"
 
-[sendemail]
-	smtppass = ulnjtutuvrfqykgk
+# Secrets (e.g. sendemail.smtppass) live outside the repo.
+[include]
+	path = "~/.config/git/secrets"
