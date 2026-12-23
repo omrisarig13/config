@@ -52,6 +52,9 @@
 
 --]]
 
+-- Cache compiled Lua modules. Must be first, to affect all the other modules.
+vim.loader.enable()
+
 require('vanilla.plugins')
 require('vanilla.settings.global')
 require('vanilla.settings.textwidth')
