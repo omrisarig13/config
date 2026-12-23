@@ -60,7 +60,6 @@ in
     pkgs.jdt-language-server
     pkgs.lua-language-server
     pkgs.bash-language-server
-    pkgs.luaformatter
     pkgs.nixfmt
     pkgs.shfmt
     pkgs.shellcheck

@@ -41,5 +41,5 @@ Things to know:
 - Plugin sources use `gh:owner/repo`, which only resolves through the `url.insteadOf` rule in `.gitconfig`.
 - `nvim-pack-lock.json` is maintained by `vim.pack` and committed; don't edit it by hand.
 - When adding a new `<leader>` prefix, register its group in `plugin/which-key.lua`. Mapping descriptions mark the mnemonic letters in brackets, e.g. `[P]ersonal [Y]ank [F]ilename`.
-- `plugin/conform.lua` formats on save, except for the filetypes listed in `disable_filetypes`. It names `luaformatter` for Lua, which conform does not recognise, so Lua falls back to LSP formatting.
+- `plugin/conform.lua` formats on save, except for the filetypes listed in `disable_filetypes`. Lua uses StyLua, configured in `nvim/.stylua.toml`; check with `stylua --check nvim`.
 - The comment at the top of `init.lua` is the user's to-do list for this config.

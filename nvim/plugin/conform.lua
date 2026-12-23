@@ -24,7 +24,7 @@ conform.setup({
     end
   end,
   formatters_by_ft = {
-    lua = { 'luaformatter' },
+    lua = { 'stylua' },
     c = { 'clang-format' },
     nix = { 'nixfmt' },
     java = { 'clang-format' },
