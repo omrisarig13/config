@@ -4,14 +4,12 @@
 #
 alias mvim="vim"
 alias vimm="vim"
-# alias vi="knvim"
 export VISUAL='nvim'
 export EDITOR="$VISUAL"
 
 export NIX_PATH="nixpkgs=https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz"
 # export NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/release-25.11.tar.gz"
 export PATH="$HOME/.nix-profile/bin:$PATH"
-# export NIX_CACHE_HOME="/scratch/nix/cache"
 
 alias ls="ls --color"
 alias ll="ls -la --color"
@@ -44,19 +42,11 @@ alias :w=
 alias :wa=
 
 alias python=python3
-alias pip=pip3
 
 # Some custom commands
-alias learn_vim="mvim -u \$HOME/Projects/mvim/vimrc"
 alias cmak="cmake"
 alias camke="cmake"
 alias amke="make"
-
-alias clipboard='xclip -sel clip'
-alias ip-scan='sudo nmap -T4 -sP 172.16.6.0/23'
-alias ip-scan-rasp='sudo nmap -T4 -sP 172.16.6.0/23 | grep Raspberry -B 2'
-
-alias mount-omsa='sudo mount -o uid=omsa,gid=omsa'
 
 # alias wgit="git.exe"
 
@@ -81,30 +71,31 @@ source_if_exists() {
 }
 
 # Add git data
-source_if_exists "$HOME/.config/git/git-prompt.sh" "git prompt"
+source_if_exists "$HOME/.config/personal/git-prompt.sh" "git prompt"
 source_if_exists "$HOME/.config/personal/bin/bashmarks.sh" "bashmarks"
 export PATH="${PATH}:$HOME/.config/git/git-extra-commands/bin"
 
+# For now, done by oh-my-posh
 # Timer for command execution
-timer_start() {
-    timer=${timer:-$(date +%s)}
-}
-
-timer_stop() {
-    local end_time
-    local elapsed
-    end_time=$(date +%s)
-    elapsed=$((end_time - timer))
-    timer_show=$(printf "%d" $elapsed)
-    unset timer
-}
-
-trap 'timer_start' DEBUG
-
-export GIT_PS1_SHOWCONFLICTSTATE="yes"
-export GIT_PS1_DESCRIBE_STYLE="branch"
-PROMPT_COMMAND='timer_stop'
-PS1='\[\033[1;31m\][${timer_show}] \[\033[36m\]\u\[\033[m\]@\[\033[32m\]\h:\[\033[35m\]\w\[\033[m\]\[\033[36m\]$(__git_ps1 " (%s)")\[\033[00m\] \n$ '
+# timer_start() {
+#     timer=${timer:-$(date +%s)}
+# }
+#
+# timer_stop() {
+#     local end_time
+#     local elapsed
+#     end_time=$(date +%s)
+#     elapsed=$((end_time - timer))
+#     timer_show=$(printf "%d" $elapsed)
+#     unset timer
+# }
+#
+# trap 'timer_start' DEBUG
+#
+# export GIT_PS1_SHOWCONFLICTSTATE="yes"
+# export GIT_PS1_DESCRIBE_STYLE="branch"
+# PROMPT_COMMAND='timer_stop'
+# PS1='\[\033[1;31m\][${timer_show}] \[\033[36m\]\u\[\033[m\]@\[\033[32m\]\h:\[\033[35m\]\w\[\033[m\]\[\033[36m\]$(__git_ps1 " (%s)")\[\033[00m\] \n$ '
 
 bind "set completion-ignore-case on"
 bind "set show-all-if-ambiguous on"
@@ -112,36 +103,17 @@ set -o vi
 bind -m vi-insert "\C-l":clear-screen
 bind '"hh":vi-movement-mode'
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
 export LIBGPHOTO2_INSTALL_PATH=$HOME/.local
 
 shopt -s cdspell
 
 fortune | cowsay -f tux
 
-export PATH="${PATH}:/home/omri/Programs/nvim-0.11.5/bin"
-export PATH="${PATH}:/home/omri/Programs/ripgrep-14.1.1-x86_64-unknown-linux-musl/"
-# I did not run make install on that, maybe worth doing at some point later.
-export PATH="${PATH}:/home/omri/Programs/gettext-0.25/gettext-tools/src/"
-export PATH="/home/omri/Programs/:${PATH}"
-export PATH="/home/omri/Programs/jdk-24.0.1/bin/:${PATH}"
-export PATH="${PATH}:/home/omri/.cargo/bin"
-alias knvim='NVIM_APPNAME="nvim-kickstart" nvim'
-alias tvim='NVIM_APPNAME="nvim-v012" nvim'
-alias nvim-ai='NVIM_APPNAME="nvim-copilot" nvim'
-alias knvimf='NVIM_APPNAME="nvim-kickstart" nvim $(fzf)'
-
 alias groot='cd "$(git rev-parse --show-toplevel)"'
 alias groot2='groot ; cd .. ; groot'
 alias groot3='groot ; cd .. ; groot ; cd .. ; groot'
 
 export PATH="$HOME/.local/bin:$PATH"
-export NOTES_DIR=/home/omri/Projects/notes
-
-# [ -f "$HOME/.fzf.bash" ] && source "$HOME/.fzf.bash"
 
 # MANPATH is being later on overridden by CHEN scripts - so instead of fighting
 # with this script, simply override the `man` command to prefix it with my own
@@ -178,7 +150,6 @@ colors() {
 }
 
 eval $(ssh-agent -s) >/dev/null
-ssh-add $HOME/.ssh/id_rsa >/dev/null 2>/dev/null
 ssh-add $HOME/.ssh/id_ed25519 >/dev/null 2>/dev/null
 
 _posh_use_config() {
