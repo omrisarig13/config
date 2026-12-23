@@ -6,7 +6,7 @@ vim.pack.add({
   },
 })
 
-local notify = require 'notify'
+local notify = require('notify')
 
 notify.setup({
   top_down = true,

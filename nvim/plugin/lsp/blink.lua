@@ -18,10 +18,10 @@ vim.pack.add({
   },
 })
 
-local luasnip = require "luasnip"
+local luasnip = require('luasnip')
 luasnip.setup({})
 
-local blink = require "blink.cmp"
+local blink = require('blink.cmp')
 blink.setup({
   cmdline = { completion = { menu = { auto_show = true } } },
 
@@ -71,7 +71,7 @@ blink.setup({
     menu = {
       draw = {
         columns = {
-          { 'label',     'label_description', gap = 1 },
+          { 'label', 'label_description', gap = 1 },
           { 'kind_icon', 'kind' },
         },
       },
@@ -86,15 +86,15 @@ blink.setup({
     -- default = { 'lsp', 'copilot', 'path', 'snippets', 'buffer', 'omni' },
     providers = {
       copilot = {
-        name = "copilot",
-        module = "blink-copilot",
+        name = 'copilot',
+        module = 'blink-copilot',
         score_offset = 100,
         async = true,
       },
       cmdline = {
         -- ignores cmdline completions when executing shell commands
         enabled = function()
-          return vim.fn.getcmdtype() ~= ':' or not vim.fn.getcmdline():match "^[%%0-9,'<>%-]*!"
+          return vim.fn.getcmdtype() ~= ':' or not vim.fn.getcmdline():match("^[%%0-9,'<>%-]*!")
         end,
       },
       lsp = {
@@ -136,6 +136,5 @@ blink.setup({
 
   -- Shows a signature help window while you type arguments for a function
   signature = { enabled = true },
-
 })
 -- end)

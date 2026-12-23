@@ -61,19 +61,19 @@ local sort_func = function(content, opts)
   opts = vim.tbl_deep_extend('force', opts or {}, {
     compare_fun = function(a, b)
       return string.lower(a or '') < string.lower(b or '')
-    end
+    end,
   })
   return MiniOperators.default_sort_func(content, opts)
 end
 
-require('mini.operators').setup {
+require('mini.operators').setup({
   replace = {
     prefix = '<leader>e',
   },
   sort = {
-    func = sort_func
+    func = sort_func,
   },
-}
+})
 
 -- Split and join function arguments, adds/removes newlines as wanted.
 --
@@ -142,7 +142,7 @@ vim.api.nvim_create_autocmd('User', {
       local fs_entry = MiniFiles.get_fs_entry()
 
       if fs_entry == nil or fs_entry.fs_type == nil or fs_entry.path == nil then
-        print 'Invalid fs_entry table'
+        print('Invalid fs_entry table')
         return
       end
 

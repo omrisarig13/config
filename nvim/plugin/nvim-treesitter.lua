@@ -6,21 +6,41 @@ vim.pack.add({
   },
 })
 
-local supported_languages = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim',
-  'vimdoc', 'cpp', 'python', 'java', 'kotlin', 'rst', 'json', 'nix' }
+local supported_languages = {
+  'bash',
+  'c',
+  'diff',
+  'html',
+  'lua',
+  'luadoc',
+  'markdown',
+  'markdown_inline',
+  'query',
+  'vim',
+  'vimdoc',
+  'cpp',
+  'python',
+  'java',
+  'kotlin',
+  'rst',
+  'json',
+  'nix',
+}
 
 -- Map the 'bash' parser to the 'sh' filetype
 vim.treesitter.language.register('bash', 'sh')
 
 local filetype_patterns = vim.list_extend(vim.deepcopy(supported_languages), { 'sh' })
 
-local nvim_treesitter = require 'nvim-treesitter'
+local nvim_treesitter = require('nvim-treesitter')
 nvim_treesitter.setup()
 nvim_treesitter.install(supported_languages)
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = filetype_patterns,
-  callback = function() vim.treesitter.start() end,
+  callback = function()
+    vim.treesitter.start()
+  end,
 })
 
 vim.api.nvim_create_autocmd('FileType', {

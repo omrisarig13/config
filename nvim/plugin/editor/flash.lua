@@ -6,7 +6,7 @@ vim.pack.add({
   },
 })
 
-local flash = require "flash"
+local flash = require('flash')
 flash.setup({
   modes = {
     -- search = {
@@ -18,7 +18,13 @@ flash.setup({
   },
 })
 
-vim.keymap.set({ 'n', 'x', 'o' }, 'ss', function() flash.jump() end, { desc = 'Flash' })
-vim.keymap.set('n', '<leader>ls', function() flash.toggle() end, { desc = 'f[L]ash Toggle [S]earch' })
-vim.keymap.set('o', 'r', function() flash.remote() end, { desc = 'Remote Flash' })
+vim.keymap.set({ 'n', 'x', 'o' }, 'ss', function()
+  flash.jump()
+end, { desc = 'Flash' })
+vim.keymap.set('n', '<leader>ls', function()
+  flash.toggle()
+end, { desc = 'f[L]ash Toggle [S]earch' })
+vim.keymap.set('o', 'r', function()
+  flash.remote()
+end, { desc = 'Remote Flash' })
 -- end)

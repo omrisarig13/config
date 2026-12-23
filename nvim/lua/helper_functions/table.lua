@@ -27,7 +27,7 @@ function M.format_table()
   table_end = table_end - 1
 
   if table_start >= table_end then
-    print("No table found or table is too small")
+    print('No table found or table is too small')
     return
   end
 
@@ -44,7 +44,7 @@ function M.format_table()
   end
 
   if #table_lines == 0 then
-    print("No table content found")
+    print('No table content found')
     return
   end
 
@@ -58,7 +58,7 @@ function M.format_table()
   local formatted_lines = vim.split(formatted_result, '\n')
 
   -- Create separator line pattern based on first line structure
-  local separator_line = ""
+  local separator_line = ''
   if #formatted_lines > 0 then
     separator_line = formatted_lines[1]:gsub('[^|]', '-'):gsub('|', '+')
   end
@@ -67,7 +67,7 @@ function M.format_table()
   local final_lines = {}
 
   -- Add top separator
-  if separator_line ~= "" then
+  if separator_line ~= '' then
     table.insert(final_lines, separator_line)
   end
 
@@ -75,17 +75,17 @@ function M.format_table()
     table.insert(final_lines, line)
 
     -- Add header separator after first line (header)
-    if i == 1 and separator_line ~= "" then
+    if i == 1 and separator_line ~= '' then
       local header_sep = separator_line:gsub('-', '=')
       table.insert(final_lines, header_sep)
       -- Add regular separator after each subsequent line (except the last)
-    elseif i > 1 and i < #formatted_lines and separator_line ~= "" then
+    elseif i > 1 and i < #formatted_lines and separator_line ~= '' then
       table.insert(final_lines, separator_line)
     end
   end
 
   -- Add bottom separator
-  if separator_line ~= "" then
+  if separator_line ~= '' then
     table.insert(final_lines, separator_line)
   end
 

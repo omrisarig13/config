@@ -2,7 +2,7 @@ local M = {}
 
 function M.close_tabs_to_right()
   local current_tab_page = vim.fn.tabpagenr()
-  local total_tabs = vim.fn.tabpagenr '$'
+  local total_tabs = vim.fn.tabpagenr('$')
   for tabnr = total_tabs, current_tab_page + 1, -1 do
     vim.cmd('tabclose ' .. tabnr)
   end

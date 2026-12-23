@@ -27,7 +27,7 @@ local function _add_file_as_line(file_name)
     end
     local is_dir = (current_item.collapsed ~= nil)
     vim.cmd('split ' .. file_name)
-    vim.cmd 'wincmd K'
+    vim.cmd('wincmd K')
     local last_line = vim.api.nvim_buf_line_count(0)
 
     local line = current_item.path
@@ -41,11 +41,11 @@ local function _add_file_as_line(file_name)
 end
 
 local function add_to_exclude()
-  _add_file_as_line '.git/info/exclude'
+  _add_file_as_line('.git/info/exclude')
 end
 
 local function add_to_ignore()
-  _add_file_as_line '.gitignore'
+  _add_file_as_line('.gitignore')
 end
 
 local diffview = require('diffview')
@@ -53,12 +53,17 @@ diffview.setup({
   use_icons = false, -- TODO: Re-enable this when icons are installed
   keymaps = {
     file_panel = {
-      { 'n', 'cc', '<Cmd>Git commit <bar> wincmd K<CR>',         { desc = 'Commit staged changes' } },
+      { 'n', 'cc', '<Cmd>Git commit <bar> wincmd K<CR>', { desc = 'Commit staged changes' } },
       { 'n', 'ca', '<Cmd>Git commit --amend <bar> wincmd K<CR>', { desc = 'Amend the last commit' } },
-      { 'n', 'ce', '<Cmd>Git commit --amend --no-edit<CR>',      { desc = 'Amend the last commit without editting' } },
-      { 'n', 'gi', add_to_ignore,                                { desc = 'Add the current file to the .gitignore' } },
-      { 'n', 'gI', add_to_exclude,                               { desc = 'Add the current file to the .git/info/exclude' } },
-      { 'n', 'nd', require('notify').dismiss,                    { desc = 'Notification Dismiss' } },
+      { 'n', 'ce', '<Cmd>Git commit --amend --no-edit<CR>', { desc = 'Amend the last commit without editting' } },
+      { 'n', 'gi', add_to_ignore, { desc = 'Add the current file to the .gitignore' } },
+      {
+        'n',
+        'gI',
+        add_to_exclude,
+        { desc = 'Add the current file to the .git/info/exclude' },
+      },
+      { 'n', 'nd', require('notify').dismiss, { desc = 'Notification Dismiss' } },
     },
   },
   view = {
@@ -69,5 +74,9 @@ diffview.setup({
 })
 
 vim.keymap.set('n', '<leader>gd', '<cmd>DiffviewOpen<cr>', { desc = '[G]it [D]iff view open' })
-vim.keymap.set('n', '<leader>gh', '<cmd>DiffviewOpen HEAD~..HEAD"<cr>',
-  { desc = '[G]it DiffviewOpen of [H]ead (diffview of last commit).' })
+vim.keymap.set(
+  'n',
+  '<leader>gh',
+  '<cmd>DiffviewOpen HEAD~..HEAD"<cr>',
+  { desc = '[G]it DiffviewOpen of [H]ead (diffview of last commit).' }
+)

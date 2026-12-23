@@ -7,7 +7,7 @@ function M.copy_filename()
   vim.fn.setreg('+', file_helpers.get_filename())
 end
 
- -- Copy <filename:line_number> to clipboard
+-- Copy <filename:line_number> to clipboard
 function M.copy_filename_line()
   vim.fn.setreg('+', file_helpers.get_filename() .. ':' .. file_helpers.get_current_line_number())
 end

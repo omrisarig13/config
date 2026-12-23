@@ -6,7 +6,7 @@ vim.pack.add({
   },
 })
 
-local neoclip = require 'neoclip'
+local neoclip = require('neoclip')
 
 neoclip.setup({
   on_select = {

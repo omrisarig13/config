@@ -30,14 +30,14 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     -- Find references for the word under your cursor.
     vim.keymap.set('n', 'grr', function()
-      vim.cmd 'vsplit'
+      vim.cmd('vsplit')
       require('telescope.builtin').lsp_references()
     end, { desc = '[G]oto [R]eferences' })
 
     -- Jump to the implementation of the word under your cursor.
     --  Useful when your language has ways of declaring types without an actual implementation.
     vim.keymap.set('n', 'gri', function()
-      vim.cmd 'vsplit'
+      vim.cmd('vsplit')
       require('telescope.builtin').lsp_implementations()
     end, { desc = '[G]oto [I]mplementation' })
 
@@ -45,14 +45,14 @@ vim.api.nvim_create_autocmd('LspAttach', {
     --  This is where a variable was first declared, or where a function is defined, etc.
     --  To jump back, press <C-t>.
     vim.keymap.set('n', 'grd', function()
-      vim.cmd 'vsplit'
+      vim.cmd('vsplit')
       require('telescope.builtin').lsp_definitions()
     end, { desc = '[G]oto [D]efinition' })
 
     -- WARN: This is not Goto Definition, this is Goto Declaration.
     --  For example, in C this would take you to the header.
     vim.keymap.set('n', 'grD', function()
-      vim.cmd 'vsplit'
+      vim.cmd('vsplit')
       vim.lsp.buf.declaration()
     end, { desc = '[G]oto [D]eclaration' })
 
@@ -62,32 +62,43 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     -- Fuzzy find all the symbols in your current workspace.
     --  Similar to document symbols, except searches over your entire project.
-    vim.keymap.set('n', 'gW', require('telescope.builtin').lsp_dynamic_workspace_symbols,
-      { desc = 'Open Workspace Symbols' })
+    vim.keymap.set(
+      'n',
+      'gW',
+      require('telescope.builtin').lsp_dynamic_workspace_symbols,
+      { desc = 'Open Workspace Symbols' }
+    )
 
     -- Jump to the type of the word under your cursor.
     --  Useful when you're not sure what type a variable is and you want to see
     --  the definition of its *type*, not where it was *defined*.
     vim.keymap.set('n', 'grt', function()
-      vim.cmd 'vsplit'
+      vim.cmd('vsplit')
       require('telescope.builtin').lsp_type_definitions()
     end, { desc = '[G]oto [T]ype Definition' })
     --
     -- gR-prefixed mappings: open in current window
-    vim.keymap.set('n', 'gRr', function() require('telescope.builtin').lsp_references() end,
-      { desc = '[G]oto [R]eferences (current window)' })
-    vim.keymap.set('n', 'gRi', function() require('telescope.builtin').lsp_implementations() end,
-      { desc = '[G]oto [I]mplementation (current window)' })
-    vim.keymap.set('n', 'gRd', function() require('telescope.builtin').lsp_definitions() end,
-      { desc = '[G]oto [D]efinition (current window)' })
-    vim.keymap.set('n', 'gRD', function() vim.lsp.buf.declaration() end,
-      { desc = '[G]oto [D]eclaration (current window)' })
-    vim.keymap.set('n', 'gRO', function() require('telescope.builtin').lsp_document_symbols() end,
-      { desc = 'Open Document Symbols (current window)' })
-    vim.keymap.set('n', 'gRW', function() require('telescope.builtin').lsp_dynamic_workspace_symbols() end,
-      { desc = 'Open Workspace Symbols (current window)' })
-    vim.keymap.set('n', 'gRt', function() require('telescope.builtin').lsp_type_definitions() end,
-      { desc = '[G]oto [T]ype Definition (current window)' })
+    vim.keymap.set('n', 'gRr', function()
+      require('telescope.builtin').lsp_references()
+    end, { desc = '[G]oto [R]eferences (current window)' })
+    vim.keymap.set('n', 'gRi', function()
+      require('telescope.builtin').lsp_implementations()
+    end, { desc = '[G]oto [I]mplementation (current window)' })
+    vim.keymap.set('n', 'gRd', function()
+      require('telescope.builtin').lsp_definitions()
+    end, { desc = '[G]oto [D]efinition (current window)' })
+    vim.keymap.set('n', 'gRD', function()
+      vim.lsp.buf.declaration()
+    end, { desc = '[G]oto [D]eclaration (current window)' })
+    vim.keymap.set('n', 'gRO', function()
+      require('telescope.builtin').lsp_document_symbols()
+    end, { desc = 'Open Document Symbols (current window)' })
+    vim.keymap.set('n', 'gRW', function()
+      require('telescope.builtin').lsp_dynamic_workspace_symbols()
+    end, { desc = 'Open Workspace Symbols (current window)' })
+    vim.keymap.set('n', 'gRt', function()
+      require('telescope.builtin').lsp_type_definitions()
+    end, { desc = '[G]oto [T]ype Definition (current window)' })
 
     -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
     ---@param client vim.lsp.Client
@@ -104,9 +115,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     --
     -- When you move your cursor, the highlights will be cleared (the second autocommand).
     local client = vim.lsp.get_client_by_id(event.data.client_id)
-    if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
-      local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight',
-        { clear = false })
+    if
+      client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf)
+    then
+      local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
       vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
         buffer = event.buf,
         group = highlight_augroup,
@@ -123,7 +135,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
         callback = function(event2)
           vim.lsp.buf.clear_references()
-          vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buffer = event2.buf }
+          vim.api.nvim_clear_autocmds({ group = 'kickstart-lsp-highlight', buffer = event2.buf })
         end,
       })
     end
@@ -134,7 +146,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     -- This may be unwanted, since they displace some of your code
     if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
       vim.keymap.set('n', '<leader>th', function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
       end, { desc = '[T]oggle Inlay [H]ints' })
     end
   end,

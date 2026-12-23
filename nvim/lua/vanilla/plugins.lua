@@ -1,5 +1,5 @@
 -- Undotree
-vim.cmd("packadd nvim.undotree")
+vim.cmd('packadd nvim.undotree')
 
 -- Difftool
-vim.cmd("packadd nvim.difftool")
+vim.cmd('packadd nvim.difftool')

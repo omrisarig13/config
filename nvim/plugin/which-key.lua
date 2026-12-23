@@ -25,37 +25,36 @@ which_key.setup({
     mappings = true,
     -- If you are using a Nerd Font: set icons.keys to an empty table which will use the
     -- default which-key.nvim defined Nerd Font icons, otherwise define a string table
-    keys = {}
+    keys = {},
   },
   spec = {
 
     -- { '<leader>a',   group = 'Dem[A]nt' },
     -- { '<leader>c',   group = '[C]opilot' },
-    { '<leader>d',   group = 't[D]o' },
-    { '<leader>g',   group = '[G]it commands' },
-    { '<leader>G',   group = '[G]errit' },
-    { '<leader>h',   group = 'Git [H]unk',                      mode = { 'n', 'v' } },
-    { '<leader>hd',  group = 'Git [H]unk [D]if' },
+    { '<leader>d', group = 't[D]o' },
+    { '<leader>g', group = '[G]it commands' },
+    { '<leader>G', group = '[G]errit' },
+    { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+    { '<leader>hd', group = 'Git [H]unk [D]if' },
     -- { '<leader>i',   group = 'M[I]ni' },
     -- { '<leader>if',  group = 'M[I]ni [F]ile explorer' },
     -- { '<leader>is',  group = 'M[I]ni [S]ession' },
-    { '<leader>l',   group = 'f[L]ash' },
-    { '<leader>n',   group = '[N]otifications' },
+    { '<leader>l', group = 'f[L]ash' },
+    { '<leader>n', group = '[N]otifications' },
     -- { '<leader>m',   group = '[M]istake' },
     -- { '<leader>n',   group = 'Flash' }, -- Not a group, but saved to keep track.
     -- { '<leader>o',   group = 'Snacks' },
-    { '<leader>p',   group = '[P]ersonal' },
-    { '<leader>po',  group = '[P]ersonal c[O]nfiguration files' },
-    { '<leader>py',  group = '[P]ersonal [Y]ank' },
+    { '<leader>p', group = '[P]ersonal' },
+    { '<leader>po', group = '[P]ersonal c[O]nfiguration files' },
+    { '<leader>py', group = '[P]ersonal [Y]ank' },
     { '<leader>pyn', group = '[P]ersonal [Y]ank [N]umbered' },
     -- { '<leader>r',   group = 'T[R]ee Sitter' },
-    { '<leader>s',   group = '[S]earch (telescope)' },
-    { '<leader>sg',  group = '[S]earch [G]it' },
-    { '<leader>st',  group = '[S]earch by file[T]ype' },
-    { '<leader>t',   group = '[T]oggle/[T]ab' },
+    { '<leader>s', group = '[S]earch (telescope)' },
+    { '<leader>sg', group = '[S]earch [G]it' },
+    { '<leader>st', group = '[S]earch by file[T]ype' },
+    { '<leader>t', group = '[T]oggle/[T]ab' },
     -- { '<leader>u',   group = 'Stat[U]s' },
     -- { '<leader>x',   group = 'Trouble' },
-
   },
 })
 -- end)
