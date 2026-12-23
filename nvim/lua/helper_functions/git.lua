@@ -6,7 +6,7 @@ local M = {}
 function M.get_repo_root()
   -- TODO: Think about re-implementing this, figure out if this will make it
   -- faster.
-  local handle = io.popen('git rev-parse --show-toplevel 2>nul')
+  local handle = io.popen('git rev-parse --show-toplevel 2>/dev/null')
   if handle then
     local result = handle:read('*a')
     handle:close()
