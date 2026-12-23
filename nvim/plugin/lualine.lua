@@ -1,4 +1,4 @@
--- vim.schedule(function()
+-- Part of the first draw, don't lazy load.
 vim.pack.add({
   {
     src = 'gh:nvim-lualine/lualine.nvim',
@@ -87,4 +87,3 @@ require('lualine').setup({
   inactive_winbar = {},
   extensions = {},
 })
--- end)

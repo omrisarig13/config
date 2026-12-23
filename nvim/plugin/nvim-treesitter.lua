@@ -1,11 +1,3 @@
--- vim.schedule(function()
-vim.pack.add({
-  {
-    src = 'gh:nvim-treesitter/nvim-treesitter',
-    version = 'main',
-  },
-})
-
 local supported_languages = {
   'bash',
   'c',
@@ -32,10 +24,7 @@ vim.treesitter.language.register('bash', 'sh')
 
 local filetype_patterns = vim.list_extend(vim.deepcopy(supported_languages), { 'sh' })
 
-local nvim_treesitter = require('nvim-treesitter')
-nvim_treesitter.setup()
-nvim_treesitter.install(supported_languages)
-
+-- These autocommands must exist before the first file is opened, don't lazy load.
 vim.api.nvim_create_autocmd('FileType', {
   pattern = filetype_patterns,
   callback = function()
@@ -50,4 +39,16 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.wo[0][0].foldmethod = 'expr'
   end,
 })
--- end)
+
+vim.schedule(function()
+  vim.pack.add({
+    {
+      src = 'gh:nvim-treesitter/nvim-treesitter',
+      version = 'main',
+    },
+  })
+
+  local nvim_treesitter = require('nvim-treesitter')
+  nvim_treesitter.setup()
+  nvim_treesitter.install(supported_languages)
+end)
