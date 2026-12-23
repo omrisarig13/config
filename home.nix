@@ -131,7 +131,7 @@ in
   #
   # or
   #
-  #  /etc/profiles/per-user/omsi/etc/profile.d/hm-session-vars.sh
+  #  /etc/profiles/per-user/omri/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
     # EDITOR = "emacs";

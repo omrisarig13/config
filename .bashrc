@@ -122,13 +122,13 @@ shopt -s cdspell
 
 fortune | cowsay -f tux
 
-export PATH="${PATH}:/home/omsi/Programs/nvim-0.11.5/bin"
-export PATH="${PATH}:/home/omsi/Programs/ripgrep-14.1.1-x86_64-unknown-linux-musl/"
+export PATH="${PATH}:/home/omri/Programs/nvim-0.11.5/bin"
+export PATH="${PATH}:/home/omri/Programs/ripgrep-14.1.1-x86_64-unknown-linux-musl/"
 # I did not run make install on that, maybe worth doing at some point later.
-export PATH="${PATH}:/home/omsi/Programs/gettext-0.25/gettext-tools/src/"
-export PATH="/home/omsi/Programs/:${PATH}"
-export PATH="/home/omsi/Programs/jdk-24.0.1/bin/:${PATH}"
-export PATH="${PATH}:/home/omsi/.cargo/bin"
+export PATH="${PATH}:/home/omri/Programs/gettext-0.25/gettext-tools/src/"
+export PATH="/home/omri/Programs/:${PATH}"
+export PATH="/home/omri/Programs/jdk-24.0.1/bin/:${PATH}"
+export PATH="${PATH}:/home/omri/.cargo/bin"
 alias knvim='NVIM_APPNAME="nvim-kickstart" nvim'
 alias tvim='NVIM_APPNAME="nvim-v012" nvim'
 alias nvim-ai='NVIM_APPNAME="nvim-copilot" nvim'
@@ -139,7 +139,7 @@ alias groot2='groot ; cd .. ; groot'
 alias groot3='groot ; cd .. ; groot ; cd .. ; groot'
 
 export PATH="$HOME/.local/bin:$PATH"
-export NOTES_DIR=/home/omsi/Projects/notes
+export NOTES_DIR=/home/omri/Projects/notes
 
 # [ -f "$HOME/.fzf.bash" ] && source "$HOME/.fzf.bash"
 

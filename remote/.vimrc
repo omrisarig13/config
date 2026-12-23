@@ -168,7 +168,7 @@ augroup PythonCompile
 augroup END
 augroup UmlCompile
     autocmd!
-    autocmd BufReadPre *.uml command! -buffer Make !/usr/bin/java -jar /home/omsa/.vim/bundle/vim-slumlord/plantuml.jar -tsvg %
+    autocmd BufReadPre *.uml command! -buffer Make !/usr/bin/java -jar /home/omri/.vim/bundle/vim-slumlord/plantuml.jar -tsvg %
     autocmd BufReadPre *.uml command! -buffer Run !viewnior %:t:r.svg &
     autocmd BufReadPre *.uml command! -buffer Clean
 augroup END
