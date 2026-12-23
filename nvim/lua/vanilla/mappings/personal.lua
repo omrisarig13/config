@@ -44,12 +44,14 @@ vim.keymap.set(
   '<cmd>tabnew ~/.config/personal/.bashrc<CR>',
   { desc = '[P]ersonal c[O]nfiguration [B]ashrc' }
 )
-vim.keymap.set(
-  'n',
-  '<leader>pr',
-  ':lcd ' .. require('helper_functions.git').get_repo_root() .. '<cr>',
-  { desc = '[P]ersonal change directory to repo [R]oot' }
-)
+vim.keymap.set('n', '<leader>pr', function()
+  local repo_root = require('helper_functions.git').get_repo_root()
+  if repo_root == nil or repo_root == '' then
+    vim.notify('Not inside a git repository', vim.log.levels.WARN)
+    return
+  end
+  vim.cmd.lcd(vim.fn.fnameescape(repo_root))
+end, { desc = '[P]ersonal change directory to repo [R]oot' })
 vim.keymap.set(
   'n',
   '<leader>pt',
