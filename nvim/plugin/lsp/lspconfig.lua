@@ -6,6 +6,23 @@ vim.schedule(function()
     },
   })
 
+  -- Make the Lua server aware of Neovim's runtime, so it knows the `vim` global.
+  -- A project's own `.luarc.json` takes precedence over these settings.
+  vim.lsp.config('lua_ls', {
+    settings = {
+      Lua = {
+        runtime = {
+          version = 'LuaJIT',
+          path = { '?.lua', '?/init.lua', 'lua/?.lua', 'lua/?/init.lua' },
+        },
+        workspace = {
+          checkThirdParty = false,
+          library = { vim.env.VIMRUNTIME, '${3rd}/luv/library' },
+        },
+      },
+    },
+  })
+
   vim.lsp.enable('clangd')
   vim.lsp.enable('pyright')
   vim.lsp.enable('jdtls')
