@@ -19,6 +19,9 @@ ln -s $CURRENT_PATH/home.nix ~/.config/home-manager/
 ln -s $CURRENT_PATH/git_config ~/.config/git/config
 [[ -f ~/.config/git/git-prompt.sh ]] && mv ~/.config/git/git-prompt.sh ~/.config/git/git-prompt.sh_back
 ln -s $CURRENT_PATH/git-prompt.sh ~/.config/git/git-prompt.sh
+mkdir -p ~/.config/kitty
+[[ -f ~/.config/kitty/kitty.conf ]] && mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf_back
+ln -s $CURRENT_PATH/kitty.conf ~/.config/kitty/kitty.conf
 
 rm -r ~/.fonts
 mkdir -p ~/.fonts/

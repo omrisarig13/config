@@ -114,6 +114,7 @@ alias groot2='groot ; cd .. ; groot'
 alias groot3='groot ; cd .. ; groot ; cd .. ; groot'
 
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/kitty.app/bin:$PATH"
 
 # MANPATH is being later on overridden by CHEN scripts - so instead of fighting
 # with this script, simply override the `man` command to prefix it with my own
