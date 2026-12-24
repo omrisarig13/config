@@ -10,3 +10,4 @@ commit_msg.txt
 nul
 prompt.md
 .cache/
+.claude/worktrees
